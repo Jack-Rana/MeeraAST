@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="clayBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAF2"/>
+      <stop offset="100%" stop-color="#FFA8CD"/>
+    </linearGradient>
+    <radialGradient id="clayHead" cx="42%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#FFF2F7"/>
+      <stop offset="100%" stop-color="#F7CFE0"/>
+    </radialGradient>
+    <linearGradient id="clayBowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF86BA"/>
+      <stop offset="100%" stop-color="#EC3E88"/>
+    </linearGradient>
+    <filter id="clayShadow" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#B8296B" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#clayBg)"/>
+
+  <!-- Floating Glass Sparkles -->
+  <path d="M114 146 L121 164 L139 171 L121 178 L114 196 L107 178 L89 171 L107 164 Z" fill="#FFFFFF" opacity="0.72"/>
+  <path d="M396 348 L402 362 L416 368 L402 374 L396 388 L390 374 L376 368 L390 362 Z" fill="#FFFFFF" opacity="0.65"/>
+
+  <g filter="url(#clayShadow)">
+    <!-- Soft Clay Ears -->
+    <path d="M148 232 C136 164 134 134 156 130 C176 126 204 150 222 174 Z" fill="url(#clayHead)"/>
+    <path d="M364 232 C376 164 378 134 356 130 C336 126 308 150 290 174 Z" fill="url(#clayHead)"/>
+
+    <!-- Puffy 3D Clay Head -->
+    <ellipse cx="256" cy="276" rx="136" ry="110" fill="url(#clayHead)"/>
+    <ellipse cx="222" cy="206" rx="56" ry="20" fill="#FFFFFF" opacity="0.65"/>
+
+    <!-- Peach Blush -->
+    <ellipse cx="174" cy="300" rx="26" ry="16" fill="#FF98C2" opacity="0.55"/>
+    <ellipse cx="338" cy="300" rx="26" ry="16" fill="#FF98C2" opacity="0.55"/>
+
+    <!-- Glossy Berry Eyes -->
+    <ellipse cx="204" cy="266" rx="15" ry="20" fill="#4E1832"/>
+    <circle cx="198" cy="257" r="5.5" fill="#FFFFFF"/>
+    <ellipse cx="308" cy="266" rx="15" ry="20" fill="#4E1832"/>
+    <circle cx="302" cy="257" r="5.5" fill="#FFFFFF"/>
+
+    <!-- Butter-Yellow Nose -->
+    <ellipse cx="256" cy="292" rx="15" ry="11" fill="#FFC847"/>
+    <ellipse cx="252" cy="288" rx="6" ry="3" fill="#FFF3B0" opacity="0.8"/>
+
+    <!-- Chubby Glossy Clay Bow -->
+    <g transform="translate(324, 166) rotate(18)">
+      <rect x="-56" y="-24" width="54" height="48" rx="24" fill="url(#clayBowGrad)"/>
+      <rect x="2" y="-24" width="54" height="48" rx="24" fill="url(#clayBowGrad)"/>
+      <circle cx="0" cy="0" r="18" fill="#FF9EC7"/>
+      <ellipse cx="-28" cy="-11" rx="12" ry="5" fill="#FFFFFF" opacity="0.5"/>
+      <ellipse cx="28" cy="-11" rx="12" ry="5" fill="#FFFFFF" opacity="0.5"/>
+    </g>
+  </g>
+</svg>

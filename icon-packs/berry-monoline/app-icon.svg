@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="berryBg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#FFF7FA"/>
+      <stop offset="55%" stop-color="#FFE0EE"/>
+      <stop offset="100%" stop-color="#FFC2DC"/>
+    </radialGradient>
+    <linearGradient id="bowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF70AD"/>
+      <stop offset="100%" stop-color="#E0357F"/>
+    </linearGradient>
+    <filter id="softDrop" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#B8296B" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Full-bleed background for any adaptive/maskable shape -->
+  <rect width="512" height="512" fill="url(#berryBg)"/>
+
+  <!-- Subtle decorative editorial dots inside safe zone -->
+  <circle cx="116" cy="134" r="7" fill="#FF94C2" opacity="0.55"/>
+  <circle cx="394" cy="376" r="8" fill="#FF94C2" opacity="0.55"/>
+  <path d="M114 358 L119 370 L131 375 L119 380 L114 392 L109 380 L97 375 L109 370 Z" fill="#FFCA3A"/>
+  <path d="M398 118 L402 128 L412 132 L402 136 L398 146 L394 136 L384 132 L394 128 Z" fill="#FF4F9A" opacity="0.85"/>
+
+  <!-- Centered Emblem inside 66% maskable safe zone -->
+  <g filter="url(#softDrop)">
+    <!-- Left & Right Ears -->
+    <path d="M150 226 L136 138 Q134 124 148 128 L216 168 Z" fill="#FFFFFF" stroke="#5E1D3B" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M158 202 L150 150 L194 176 Z" fill="#FFD1E5"/>
+    <path d="M362 226 L376 138 Q378 124 364 128 L296 168 Z" fill="#FFFFFF" stroke="#5E1D3B" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M354 202 L362 150 L318 176 Z" fill="#FFD1E5"/>
+
+    <!-- Head -->
+    <ellipse cx="256" cy="274" rx="134" ry="108" fill="#FFFFFF" stroke="#5E1D3B" stroke-width="14"/>
+
+    <!-- Editorial Offset Pink Blush -->
+    <ellipse cx="174" cy="298" rx="22" ry="13" fill="#FFA8CE" opacity="0.72"/>
+    <ellipse cx="338" cy="298" rx="22" ry="13" fill="#FFA8CE" opacity="0.72"/>
+
+    <!-- Crisp Monoline Whiskers -->
+    <g stroke="#5E1D3B" stroke-width="11" stroke-linecap="round">
+      <line x1="94" y1="254" x2="140" y2="262"/>
+      <line x1="88" y1="284" x2="136" y2="284"/>
+      <line x1="98" y1="314" x2="142" y2="306"/>
+      <line x1="418" y1="254" x2="372" y2="262"/>
+      <line x1="424" y1="284" x2="376" y2="284"/>
+      <line x1="414" y1="314" x2="370" y2="306"/>
+    </g>
+
+    <!-- Eyes -->
+    <ellipse cx="202" cy="264" rx="14" ry="18" fill="#5E1D3B"/>
+    <circle cx="197" cy="257" r="5" fill="#FFFFFF"/>
+    <ellipse cx="310" cy="264" rx="14" ry="18" fill="#5E1D3B"/>
+    <circle cx="305" cy="257" r="5" fill="#FFFFFF"/>
+
+    <!-- Yuzu Gold Nose -->
+    <ellipse cx="256" cy="290" rx="14" ry="10" fill="#FFCA3A" stroke="#5E1D3B" stroke-width="9"/>
+
+    <!-- Happy Smile -->
+    <path d="M234 314 Q256 334 278 314" fill="none" stroke="#5E1D3B" stroke-width="11" stroke-linecap="round"/>
+
+    <!-- Signature Berry Bow on Right Ear -->
+    <g transform="translate(324, 166) rotate(18)">
+      <ellipse cx="-28" cy="0" rx="28" ry="20" fill="url(#bowGrad)" stroke="#5E1D3B" stroke-width="11"/>
+      <ellipse cx="28" cy="0" rx="28" ry="20" fill="url(#bowGrad)" stroke="#5E1D3B" stroke-width="11"/>
+      <circle cx="0" cy="0" r="14" fill="#FF94C2" stroke="#5E1D3B" stroke-width="11"/>
+      <circle cx="-28" cy="-5" r="5" fill="#FFE6F0"/>
+      <circle cx="28" cy="-5" r="5" fill="#FFE6F0"/>
+    </g>
+  </g>
+</svg>

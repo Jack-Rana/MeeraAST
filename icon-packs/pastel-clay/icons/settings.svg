@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <defs>
+    <linearGradient id="clayPink" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF9CC8" /><stop offset="100%" stop-color="#F24B91" /></linearGradient>
+    <linearGradient id="clayCream" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="100%" stop-color="#FFDCEB" /></linearGradient>
+    <linearGradient id="clayLav" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#D8CEFF" /><stop offset="100%" stop-color="#9A7BFF" /></linearGradient>
+  </defs>
+  <path d="M12 2.8L14 5L16.9 4.5L17.8 7.3L20.5 8.4L19.8 11.2L21.6 13L19.5 14.9L19.8 17.8L17 18.6L15.8 21.1L12.9 20.4L11 22L9.2 20L6.3 20.4L5.5 17.6L2.9 16.4L3.6 13.6L2 11.8L4.1 9.9L3.8 7L6.6 6.2L7.8 3.7L10.7 4.4Z" fill="url(#clayLav)" /><circle cx="11.8" cy="12.4" r="4.2" fill="url(#clayCream)" /><circle cx="11.8" cy="12.4" r="1.9" fill="url(#clayPink)" />
+</svg>

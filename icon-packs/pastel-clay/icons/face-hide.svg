@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <defs>
+    <linearGradient id="clayPink" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF9CC8" /><stop offset="100%" stop-color="#F24B91" /></linearGradient>
+    <linearGradient id="clayCream" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="100%" stop-color="#FFDCEB" /></linearGradient>
+    <linearGradient id="clayBerry" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8B3A62" /><stop offset="100%" stop-color="#4A1730" /></linearGradient>
+  </defs>
+  <ellipse cx="12" cy="12" rx="9" ry="7.2" fill="url(#clayCream)" /><path d="M6.5 11.2C8.2 13.8 10 14.8 12 14.8C14 14.8 15.8 13.8 17.5 11.2" fill="none" stroke="url(#clayBerry)" stroke-width="2.4" stroke-linecap="round" /><circle cx="17.8" cy="7.2" r="3" fill="url(#clayPink)" /><circle cx="17.1" cy="6.4" r="0.9" fill="#FFFFFF" opacity="0.7" />
+</svg>

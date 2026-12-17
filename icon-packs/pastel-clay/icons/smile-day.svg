@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <defs>
+    <linearGradient id="clayGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFE680" /><stop offset="100%" stop-color="#FFB703" /></linearGradient>
+  </defs>
+  <circle cx="12" cy="12" r="9.2" fill="url(#clayGold)" /><ellipse cx="9" cy="6.8" rx="3.6" ry="1.5" fill="#FFFFFF" opacity="0.45" /><circle cx="8.8" cy="10.4" r="1.4" fill="#5E1D3B" /><circle cx="15.2" cy="10.4" r="1.4" fill="#5E1D3B" /><ellipse cx="6.8" cy="12.8" rx="1.6" ry="1" fill="#FF75B2" opacity="0.75" /><ellipse cx="17.2" cy="12.8" rx="1.6" ry="1" fill="#FF75B2" opacity="0.75" /><path d="M8.8 14.3C10 16.2 14 16.2 15.2 14.3" fill="none" stroke="#5E1D3B" stroke-width="2" stroke-linecap="round" />
+</svg>

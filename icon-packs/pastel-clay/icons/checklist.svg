@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <defs>
+    <linearGradient id="clayMint" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8BF5CE" /><stop offset="100%" stop-color="#22C58B" /></linearGradient>
+  </defs>
+  <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="url(#clayMint)" /><ellipse cx="9.2" cy="6.4" rx="3.4" ry="1" fill="#FFFFFF" opacity="0.5" /><path d="M8 12.3L10.9 15.2L16.3 9" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

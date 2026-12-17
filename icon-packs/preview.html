@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meera AI — Style &amp; Icon Pack Studio</title>
+  <link rel="icon" type="image/png" href="./berry-monoline/icon-192.png" />
+  <style>
+    :root {
+      --ink: #4a1530;
+      --ink-muted: #8a4265;
+      --pink-50: #fff6fa;
+      --pink-100: #ffe4ef;
+      --pink-200: #ffc4de;
+      --pink-500: #ff4f9a;
+      --pink-600: #e0357f;
+      --card-bg: rgba(255, 255, 255, 0.88);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top left, #fff5fa 0%, #ffe0ee 48%, #ffd1e5 100%);
+      min-height: 100vh;
+      padding: 28px 18px 60px;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero {
+      background: var(--card-bg);
+      border: 1.5px solid var(--pink-200);
+      border-radius: 24px;
+      padding: 24px 28px;
+      box-shadow: 0 14px 36px rgba(173, 44, 102, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.3px; }
+    .hero p { font-size: 14px; color: var(--ink-muted); margin-top: 4px; max-width: 680px; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 1.5px solid var(--pink-200);
+      background: #ffffff;
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pill-btn.active,
+    .pill-btn:hover {
+      background: var(--pink-500);
+      color: #ffffff;
+      border-color: var(--pink-500);
+    }
+
+    .back-link {
+      text-decoration: none;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .pack-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--pink-200);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(94, 29, 59, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .pack-card.dark-theme {
+      background: linear-gradient(145deg, #160925 0%, #240f3b 100%);
+      border-color: rgba(255, 62, 165, 0.45);
+      color: #fdf2ff;
+    }
+
+    .pack-card.dark-theme .pack-sub,
+    .pack-card.dark-theme .icon-label {
+      color: #cfa9e6;
+    }
+
+    .pack-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 196, 222, 0.5);
+    }
+
+    .pack-card.dark-theme .pack-header {
+      border-bottom-color: rgba(255, 62, 165, 0.25);
+    }
+
+    .pack-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pack-title-row h2 {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--pink-100);
+      color: var(--pink-600);
+    }
+
+    .pack-card.dark-theme .tag {
+      background: rgba(56, 242, 255, 0.16);
+      color: #38f2ff;
+      border: 1px solid rgba(56, 242, 255, 0.4);
+    }
+
+    .pack-sub {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      max-width: 560px;
+    }
+
+    .palette-dots {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .launcher-showcase {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .launcher-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .app-icon-frame {
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(94, 29, 59, 0.2);
+      transition: border-radius 0.2s ease;
+    }
+
+    .app-icon-frame.lg { width: 84px; height: 84px; }
+    .app-icon-frame.sm { width: 40px; height: 40px; }
+
+    .app-icon-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mask-squircle .app-icon-frame { border-radius: 24%; }
+    .mask-circle .app-icon-frame { border-radius: 50%; }
+    .mask-rounded .app-icon-frame { border-radius: 14%; }
+    .mask-square .app-icon-frame { border-radius: 0; }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 12px;
+    }
+
+    .icon-cell {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--pink-200);
+      border-radius: 16px;
+      padding: 14px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .icon-cell:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(173, 44, 102, 0.12);
+    }
+
+    .pack-card.dark-theme .icon-cell {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 62, 165, 0.3);
+    }
+
+    .icon-sizes {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .code-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(94, 29, 59, 0.06);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .pack-card.dark-theme .code-row {
+      background: rgba(0, 0, 0, 0.35);
+      color: #f3d5ff;
+    }
+  </style>
+</head>
+<body class="mask-squircle">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Meera AI — Style &amp; Icon Pack Studio</h1>
+        <p>Three cohesive, custom-built icon packs replacing the photographic plushie crop and inconsistent OS emojis. Test adaptive mask shapes and inspect all 16 UI icons at 36px &amp; 20px.</p>
+      </div>
+      <div class="controls">
+        <span style="font-size:12px;font-weight:700;color:var(--ink-muted);">Icon Mask:</span>
+        <button type="button" class="pill-btn active" data-mask="mask-squircle">Squircle</button>
+        <button type="button" class="pill-btn" data-mask="mask-circle">Circle (Maskable)</button>
+        <button type="button" class="pill-btn" data-mask="mask-rounded">Rounded</button>
+        <button type="button" class="pill-btn" data-mask="mask-square">Full Bleed</button>
+        <a href="../index.html" class="back-link">← Open Meera AI</a>
+      </div>
+    </section>
+
+    <div id="packsContainer"></div>
+  </div>
+
+  <script>
+    const UI_ICONS = [
+      { id: 'diary', label: 'Link Diary' },
+      { id: 'planner', label: 'Planner' },
+      { id: 'settings', label: 'Settings' },
+      { id: 'send', label: 'Send Chat' },
+      { id: 'face-hide', label: 'Hide Face' },
+      { id: 'heart-tease', label: 'Love / Tease' },
+      { id: 'trash', label: 'Reset / Delete' },
+      { id: 'smile-day', label: 'Mood Check' },
+      { id: 'weekend', label: 'Weekend' },
+      { id: 'drama', label: 'K-Dramas' },
+      { id: 'food', label: 'Food & Cafes' },
+      { id: 'checklist', label: 'Tasks' },
+      { id: 'phone', label: 'Call Jack' },
+      { id: 'dance', label: 'Dance & Music' },
+      { id: 'wishlist', label: 'Wishlist' },
+      { id: 'work', label: 'Work & Study' }
+    ];
+
+    const PACKS = [
+      {
+        folder: 'berry-monoline',
+        name: 'Soft-Pop Berry Monoline',
+        badge: 'My Recommended Style',
+        dark: false,
+        desc: 'Uniform 1.85px deep berry-ink strokes (#5E1D3B) paired with offset pastel fills and yuzu-gold sparks. Razor-sharp from 16px favicons up to 512px splash screens.',
+        palette: ['#5E1D3B', '#FF4F9A', '#FFC4DE', '#FFCA3A', '#FFF7FA']
+      },
+      {
+        folder: 'pastel-clay',
+        name: '3D Pastel Clay Pop',
+        badge: 'Different Style · Toycore 3D',
+        dark: false,
+        desc: 'Zero dark outlines. Tactile sculpted matte-gloss 3D clay app emblem paired with marshmallow gradient UI icons, glass highlights, and candy-pastel depth.',
+        palette: ['#F24B91', '#FF9CC8', '#FFDCEB', '#FFB703', '#9A7BFF']
+      },
+      {
+        folder: 'midnight-neon',
+        name: 'Midnight Neon Cyber-Kawaii',
+        badge: 'Different Style · Dark Synthpop',
+        dark: true,
+        desc: 'High-contrast dark-mode aesthetic built on deep obsidian-plum (#1A0B2B) with electric magenta, cyber cyan, and laser-gold glowing tube geometry.',
+        palette: ['#1A0B2B', '#FF3EA5', '#38F2FF', '#FFE156', '#A78BFA']
+      }
+    ];
+
+    const container = document.getElementById('packsContainer');
+
+    PACKS.forEach((pack) => {
+      const card = document.createElement('section');
+      card.className = `pack-card ${pack.dark ? 'dark-theme' : ''}`;
+
+      const swatches = pack.palette
+        .map((c) => `<span class="swatch" style="background:${c}" title="${c}"></span>`)
+        .join('');
+
+      const cells = UI_ICONS.map((icon) => `
+        <div class="icon-cell">
+          <div class="icon-sizes">
+            <img src="./${pack.folder}/icons/${icon.id}.svg" width="36" height="36" alt="${icon.label}" />
+            <img src="./${pack.folder}/icons/${icon.id}.svg" width="20" height="20" alt="${icon.label} 20px" />
+          </div>
+          <div class="icon-label">${icon.label}</div>
+        </div>
+      `).join('');
+
+      card.innerHTML = `
+        <div class="pack-header">
+          <div>
+            <div class="pack-title-row">
+              <h2>${pack.name}</h2>
+              <span class="tag">${pack.badge}</span>
+            </div>
+            <p class="pack-sub">${pack.desc}</p>
+            <div class="palette-dots">
+              ${swatches}
+              <span style="font-size:11px;font-weight:700;opacity:0.75;margin-left:4px;">16 UI SVGs + 192px &amp; 512px PNGs</span>
+            </div>
+          </div>
+
+          <div class="launcher-showcase">
+            <div class="launcher-slot">
+              <div class="app-icon-frame lg">
+                <img src="./${pack.folder}/icon-512.png" alt="${pack.name} 512px" />
+              </div>
+              <span>PWA 512</span>
+            </div>
+            <div class="launcher-slot">
+              <div class="app-icon-frame lg">
+                <img src="./${pack.folder}/app-icon.svg" alt="${pack.name} SVG" />
+              </div>
+              <span>Vector SVG</span>
+            </div>
+            <div class="launcher-slot">
+              <div class="app-icon-frame sm">
+                <img src="./${pack.folder}/icon-192.png" alt="${pack.name} 40px Header" />
+              </div>
+              <span>Header 40px</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="icon-grid">${cells}</div>
+
+        <div class="code-row">
+          <span>Drop-in PWA path: <strong>./icon-packs/${pack.folder}/icon-192.png</strong> &amp; <strong>icon-512.png</strong> &amp; <strong>sprite.svg</strong></span>
+        </div>
+      `;
+
+      container.appendChild(card);
+    });
+
+    document.querySelectorAll('[data-mask]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-mask]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.className = btn.dataset.mask;
+      });
+    });
+  </script>
+</body>
+</html>

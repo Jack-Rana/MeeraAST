@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <defs>
+    <linearGradient id="clayPink" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF9CC8" /><stop offset="100%" stop-color="#F24B91" /></linearGradient>
+    <linearGradient id="clayGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFE680" /><stop offset="100%" stop-color="#FFB703" /></linearGradient>
+    <linearGradient id="clayMint" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8BF5CE" /><stop offset="100%" stop-color="#22C58B" /></linearGradient>
+    <linearGradient id="clayLav" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#D8CEFF" /><stop offset="100%" stop-color="#9A7BFF" /></linearGradient>
+  </defs>
+  <path d="M4.2 19.8L8.8 6.8L17.2 15.2L4.2 19.8Z" fill="url(#clayPink)" /><circle cx="17.5" cy="6.5" r="2.6" fill="url(#clayGold)" /><circle cx="20" cy="12" r="1.6" fill="url(#clayLav)" /><circle cx="12" cy="4" r="1.6" fill="url(#clayMint)" /><ellipse cx="9.6" cy="12.5" rx="2.6" ry="0.9" transform="rotate(-45 9.6 12.5)" fill="#FFFFFF" opacity="0.5" />
+</svg>

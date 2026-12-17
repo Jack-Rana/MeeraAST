@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <defs>
+    <linearGradient id="clayPink" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF9CC8" /><stop offset="100%" stop-color="#F24B91" /></linearGradient>
+  </defs>
+  <path d="M21 11.2C21.8 11.6 21.8 12.7 21 13.1L5.6 20.2C4.7 20.6 3.7 19.7 4.1 18.8L6.5 12.2L4.1 5.5C3.7 4.6 4.7 3.7 5.6 4.1L21 11.2Z" fill="url(#clayPink)" /><ellipse cx="12.5" cy="9.4" rx="4.2" ry="1.1" transform="rotate(20 12.5 9.4)" fill="#FFFFFF" opacity="0.45" />
+</svg>

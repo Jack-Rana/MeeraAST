@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="neonBg" cx="50%" cy="50%" r="68%">
+      <stop offset="0%" stop-color="#240E3D"/>
+      <stop offset="100%" stop-color="#10061B"/>
+    </radialGradient>
+    <filter id="neonGlowPink" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="neonGlowCyan" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#neonBg)"/>
+
+  <!-- Neon Sparkles -->
+  <path d="M110 210 L116 226 L132 232 L116 238 L110 254 L104 238 L88 232 L104 226 Z" fill="none" stroke="#38F2FF" stroke-width="5" stroke-linejoin="round" filter="url(#neonGlowCyan)"/>
+  <path d="M404 238 L409 252 L423 257 L409 262 L404 276 L399 262 L385 257 L399 252 Z" fill="none" stroke="#FF3EA5" stroke-width="5" stroke-linejoin="round" filter="url(#neonGlowPink)"/>
+
+  <!-- Neon Magenta Kitty Outline -->
+  <g filter="url(#neonGlowPink)" fill="none" stroke="#FF3EA5" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M148 242 C142 184 146 146 164 142 C182 138 206 160 220 176 C244 170 268 170 292 176 C306 160 330 138 348 142 C366 146 370 184 364 242 C376 264 382 288 378 310 C370 356 320 384 256 384 C192 384 142 356 134 310 C130 288 136 264 148 242 Z"/>
+    <path d="M164 218 L162 172 L198 194 Z" stroke-width="7"/>
+    <path d="M348 218 L350 172 L314 194 Z" stroke-width="7"/>
+    <!-- Neon Bow -->
+    <g transform="translate(324, 178) rotate(22)">
+      <ellipse cx="-26" cy="0" rx="24" ry="18" fill="#180929" stroke="#FF5DB6" stroke-width="9"/>
+      <ellipse cx="26" cy="0" rx="24" ry="18" fill="#180929" stroke="#FF5DB6" stroke-width="9"/>
+      <circle cx="0" cy="0" r="12" fill="#180929" stroke="#FF85CA" stroke-width="9"/>
+    </g>
+  </g>
+
+  <!-- Neon Cyan Eyes & Whiskers -->
+  <g filter="url(#neonGlowCyan)" fill="none" stroke="#38F2FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M182 280 Q204 250 226 280 Q204 274 182 280 Z"/>
+    <path d="M286 280 Q308 250 330 280 Q308 274 286 280 Z"/>
+    <line x1="112" y1="292" x2="156" y2="298"/>
+    <line x1="118" y1="322" x2="160" y2="314"/>
+    <line x1="400" y1="292" x2="356" y2="298"/>
+    <line x1="394" y1="322" x2="352" y2="314"/>
+  </g>
+
+  <!-- Laser Gold Nose -->
+  <ellipse cx="256" cy="306" rx="14" ry="10" fill="none" stroke="#FFE156" stroke-width="8"/>
+</svg>
