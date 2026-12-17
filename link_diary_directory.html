@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff6fa5" />
+  <title>Meera's Link Diary 📔💕</title>
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <style>
+    :root {
+      --pink-50: #fff5f9;
+      --pink-100: #ffe3ef;
+      --pink-200: #ffc4de;
+      --pink-500: #ff4f9a;
+      --pink-600: #e0357f;
+      --rose-deep: #5e1d3b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', -apple-system, sans-serif;
+      color: var(--rose-deep);
+      background: #ffd6e7 url('./assets/bg.jpg') center center / cover no-repeat fixed;
+      padding: 18px 12px;
+      display: flex;
+      justify-content: center;
+    }
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(255, 194, 222, 0.38);
+      backdrop-filter: blur(3px);
+      z-index: 0;
+    }
+    .container {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 680px;
+      background: rgba(255, 248, 251, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--pink-200);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 14px 36px rgba(173, 44, 102, 0.18);
+      height: fit-content;
+    }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--pink-200);
+      margin-bottom: 16px;
+    }
+    .top-bar h1 { font-size: 20px; color: var(--rose-deep); }
+    .back-btn {
+      background: var(--pink-500); color: #fff; text-decoration: none;
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    }
+    .back-btn:hover { background: var(--pink-600); }
+    .add-card {
+      background: #ffffff; border: 1px solid var(--pink-200);
+      border-radius: 16px; padding: 14px; margin-bottom: 16px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .add-card input, .add-card select {
+      width: 100%; padding: 9px 12px;
+      border: 1px solid var(--pink-200); border-radius: 10px;
+      font-size: 13px; color: var(--rose-deep); background: var(--pink-50);
+    }
+    .full { grid-column: span 2; }
+    .btn-save {
+      background: linear-gradient(135deg, #ff5ea1, #e0357f);
+      color: #fff; border: none; border-radius: 10px;
+      padding: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .filter-row {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .filter-row input {
+      flex: 1; min-width: 180px; padding: 8px 12px;
+      border: 1px solid var(--pink-200); border-radius: 999px;
+      font-size: 13px; background: #fff;
+    }
+    .cat-pill {
+      padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--pink-200); background: #fff;
+      color: var(--pink-600); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .cat-pill.active { background: var(--pink-500); color: #fff; border-color: var(--pink-500); }
+    .link-grid {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .link-item {
+      background: #ffffff; border: 1px solid var(--pink-100);
+      border-left: 5px solid var(--pink-500);
+      border-radius: 14px; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .link-info a {
+      font-size: 14.5px; font-weight: 700; color: var(--rose-deep); text-decoration: none;
+    }
+    .link-info a:hover { color: var(--pink-600); text-decoration: underline; }
+    .link-meta {
+      font-size: 11.5px; color: #9e4c73; margin-top: 3px;
+    }
+    .badge {
+      display: inline-block; background: var(--pink-100); color: var(--pink-600);
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-right: 6px;
+    }
+    .del-btn {
+      background: #ffe4e6; color: #be123c; border: none;
+      border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    @media (max-width: 520px) {
+      .add-card { grid-template-columns: 1fr; }
+      .full { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="top-bar">
+      <h1>📔 Meera's Link Diary</h1>
+      <a href="./index.html" class="back-btn">← Back to Meera AI</a>
+    </div>
+
+    <form class="add-card" id="linkForm">
+      <input type="text" id="linkTitle" placeholder="Title (e.g., Favorite K-Drama / Dance Reel)" required />
+      <select id="linkCategory">
+        <option value="Dramas">🎬 Dramas</option>
+        <option value="Dance & Music">💃 Dance &amp; Music</option>
+        <option value="Food & Cafes">🍜 Food &amp; Cafes</option>
+        <option value="Shopping & Wishlist">🛍️ Wishlist</option>
+        <option value="Work & Study">💻 Work &amp; Study</option>
+        <option value="Memories">💗 Memories</option>
+      </select>
+      <input type="url" id="linkUrl" class="full" placeholder="https://example.com" required />
+      <input type="text" id="linkNote" class="full" placeholder="Short cozy note (optional)..." />
+      <button type="submit" class="btn-save full">+ Save to Link Diary 💕</button>
+    </form>
+
+    <div class="filter-row">
+      <input type="text" id="searchInput" placeholder="Search saved links..." />
+      <button type="button" class="cat-pill active" data-cat="All">All</button>
+      <button type="button" class="cat-pill" data-cat="Dramas">Dramas</button>
+      <button type="button" class="cat-pill" data-cat="Dance & Music">Dance</button>
+      <button type="button" class="cat-pill" data-cat="Food & Cafes">Food</button>
+      <button type="button" class="cat-pill" data-cat="Memories">Memories</button>
+    </div>
+
+    <div class="link-grid" id="linkGrid"></div>
+  </div>
+
+  <script>
+    const KEY = 'meera_link_diary_v2';
+    let links = JSON.parse(localStorage.getItem(KEY) || '[]');
+    let activeCat = 'All';
+
+    const grid = document.getElementById('linkGrid');
+    const searchInput = document.getElementById('searchInput');
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = links.filter(item => {
+        const catOk = activeCat === 'All' || item.category === activeCat;
+        const textOk = !q || item.title.toLowerCase().includes(q) || (item.note || '').toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+
+      grid.innerHTML = '';
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="text-align:center;padding:24px;color:#9e4c73;font-size:13.5px;">No saved links here yet, Meera! Add your favorite links above 💕</div>`;
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const realIdx = links.indexOf(item);
+        const card = document.createElement('div');
+        card.className = 'link-item';
+        card.innerHTML = `
+          <div class="link-info">
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer"></a>
+            <div class="link-meta">
+              <span class="badge"></span>
+              <span class="note-text"></span>
+            </div>
+          </div>
+          <button type="button" class="del-btn" data-idx="${realIdx}">Delete</button>
+        `;
+        card.querySelector('a').textContent = item.title;
+        card.querySelector('.badge').textContent = item.category;
+        card.querySelector('.note-text').textContent = item.note ? `${item.note} • ${item.date}` : item.date;
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('linkForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      links.unshift({
+        title: document.getElementById('linkTitle').value.trim(),
+        category: document.getElementById('linkCategory').value,
+        url: document.getElementById('linkUrl').value.trim(),
+        note: document.getElementById('linkNote').value.trim(),
+        date: new Date().toLocaleDateString()
+      });
+      localStorage.setItem(KEY, JSON.stringify(links));
+      e.target.reset();
+      render();
+    });
+
+    grid.addEventListener('click', (e) => {
+      if (e.target.matches('.del-btn')) {
+        links.splice(Number(e.target.dataset.idx), 1);
+        localStorage.setItem(KEY, JSON.stringify(links));
+        render();
+      }
+    });
+
+    document.querySelectorAll('.cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat;
+        render();
+      });
+    });
+
+    searchInput.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>

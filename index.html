@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff6fa5" />
+  <title>Meera AI 🐱💕</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-overlay"></div>
+
+  <main class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand-wrap">
+        <img src="./icons/icon-192.png" alt="Meera AI" class="brand-thumb" />
+        <div class="brand-info">
+          <h1>Meera AI <span class="status-dot" title="Online"></span></h1>
+          <p>Cute Companion • Assistant • Planner</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="./link_diary_directory.html" class="icon-btn" title="Open Link Diary">📔 Diary</a>
+        <button type="button" class="icon-btn" id="openPlannerBtn" title="Tasks & Favorites">✨ Plan</button>
+        <button type="button" class="icon-btn" id="openSettingsBtn" title="Settings & AI Mode">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Animated Character Stage -->
+    <section class="character-stage" id="characterStage">
+      <div class="hidden-face-banner">
+        <span>🙈 Kitty face hidden for Meera</span>
+        <button type="button" class="primary-btn" id="showFaceBtn" style="padding:4px 10px;font-size:11px;">Show Face</button>
+      </div>
+
+      <div class="kitty-wrapper" id="kittyWrapper" data-mood="happy" title="Tap me for a cute reaction!">
+        <span class="expr-fx" id="exprFx">✨</span>
+        <svg class="kitty-svg" viewBox="0 0 140 125" xmlns="http://www.w3.org/2000/svg" aria-label="Meera AI Animated Character">
+          <!-- Ears -->
+          <path d="M26 48 L19 14 Q36 16 49 32 Z" fill="#ffffff" stroke="#6d2849" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M28 40 L24 22 Q34 24 41 33 Z" fill="#ffc4de"/>
+          <path d="M114 48 L121 14 Q104 16 91 32 Z" fill="#ffffff" stroke="#6d2849" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M112 40 L116 22 Q106 24 99 33 Z" fill="#ffc4de"/>
+
+          <!-- Head -->
+          <ellipse cx="70" cy="68" rx="50" ry="40" fill="#ffffff" stroke="#6d2849" stroke-width="3"/>
+
+          <!-- Signature Pink Bow (Right Ear) -->
+          <g transform="translate(96, 26) rotate(18)">
+            <ellipse cx="-11" cy="0" rx="11" ry="8" fill="#ff5ea1" stroke="#6d2849" stroke-width="2.4"/>
+            <ellipse cx="11" cy="0" rx="11" ry="8" fill="#ff5ea1" stroke="#6d2849" stroke-width="2.4"/>
+            <circle cx="0" cy="0" r="5.5" fill="#ff94c2" stroke="#6d2849" stroke-width="2.4"/>
+            <circle cx="-11" cy="-2" r="2" fill="#ffe3ef"/>
+            <circle cx="11" cy="-2" r="2" fill="#ffe3ef"/>
+          </g>
+
+          <!-- Whiskers -->
+          <g stroke="#6d2849" stroke-width="2.2" stroke-linecap="round">
+            <line x1="12" y1="62" x2="28" y2="65"/>
+            <line x1="10" y1="72" x2="27" y2="72"/>
+            <line x1="14" y1="82" x2="29" y2="78"/>
+            <line x1="128" y1="62" x2="112" y2="65"/>
+            <line x1="130" y1="72" x2="113" y2="72"/>
+            <line x1="126" y1="82" x2="111" y2="78"/>
+          </g>
+
+          <!-- Blush Cheeks -->
+          <ellipse id="blushL" cx="38" cy="77" rx="9" ry="5" fill="#ff8ec0" opacity="0.55"/>
+          <ellipse id="blushR" cx="102" cy="77" rx="9" ry="5" fill="#ff8ec0" opacity="0.55"/>
+
+          <!-- Dynamic Eyes Layer -->
+          <g id="eyesLayer"></g>
+
+          <!-- Cute Yellow Nose -->
+          <ellipse cx="70" cy="74" rx="4.5" ry="3.2" fill="#ffca3a" stroke="#6d2849" stroke-width="1.8"/>
+
+          <!-- Dynamic Mouth & Paws Layer -->
+          <g id="mouthLayer"></g>
+
+          <!-- Sweat / Extras Layer -->
+          <g id="extraLayer"></g>
+        </svg>
+      </div>
+      <div class="mood-pill" id="moodLabel">Happy &amp; Sparkling ✨</div>
+    </section>
+
+    <!-- Chat Feed -->
+    <section class="chat-feed" id="chatFeed" aria-live="polite"></section>
+
+    <!-- Quick Reply Chips -->
+    <div class="quick-chips" id="quickChips">
+      <button type="button" class="chip" data-text="Hey! My day was good 😊">My day was good 😊</button>
+      <button type="button" class="chip" data-text="Let's plan my weekend!">Plan weekend 🎉</button>
+      <button type="button" class="chip" data-text="Recommend a cozy K-drama">K-drama pick 🎬</button>
+      <button type="button" class="chip" data-text="Suggest something yummy to eat">Food ideas 🍜</button>
+      <button type="button" class="chip" data-text="Help me stay productive today">Productivity ✅</button>
+      <button type="button" class="chip" data-text="Yes, I called Jack today!">Called Jack 📞</button>
+    </div>
+
+    <!-- Input Bar -->
+    <form class="chat-input-bar" id="chatForm" autocomplete="off">
+      <input type="text" id="userInput" placeholder="Talk to Meera AI..." required />
+      <button type="submit" class="send-btn" aria-label="Send message">➤</button>
+    </form>
+  </main>
+
+  <!-- Planner & Favorites Modal -->
+  <div class="modal-backdrop" id="plannerModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>✨ Meera's Planner &amp; Favorites</h2>
+        <button type="button" class="close-btn" data-close="plannerModal">✕</button>
+      </div>
+
+      <div class="panel-section">
+        <h3>Daily Tasks &amp; Weekend Plans</h3>
+        <div class="task-add-row">
+          <input type="text" id="newTaskInput" placeholder="Add a task, dance practice, or weekend plan..." />
+          <button type="button" class="primary-btn" id="addTaskBtn">Add</button>
+        </div>
+        <ul class="task-list" id="taskList"></ul>
+      </div>
+
+      <div class="panel-section">
+        <h3>Meera's Favorites (I'll remember these! 💕)</h3>
+        <div class="fav-grid">
+          <div class="fav-item">
+            <label for="favDrama">Favorite Drama / Show</label>
+            <input type="text" id="favDrama" class="field-input" placeholder="e.g. Crash Landing on You" />
+          </div>
+          <div class="fav-item">
+            <label for="favFood">Favorite Food</label>
+            <input type="text" id="favFood" class="field-input" placeholder="e.g. Biryani / Pani Puri" />
+          </div>
+          <div class="fav-item">
+            <label for="favDance">Favorite Dance / Song</label>
+            <input type="text" id="favDance" class="field-input" placeholder="e.g. Tamil / K-pop track" />
+          </div>
+          <div class="fav-item">
+            <label for="favHoliday">Next Holiday / Trip Idea</label>
+            <input type="text" id="favHoliday" class="field-input" placeholder="e.g. Pondicherry / Ooty" />
+          </div>
+        </div>
+        <div style="margin-top:10px; text-align:right;">
+          <button type="button" class="primary-btn" id="saveFavBtn">Save Favorites</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>⚙️ Meera AI Settings</h2>
+        <button type="button" class="close-btn" data-close="settingsModal">✕</button>
+      </div>
+
+      <div class="panel-section">
+        <h3>Optional Live AI Connection (Gemini API)</h3>
+        <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Gemini API Key (Leave blank for built-in offline mode)</label>
+        <input type="password" id="apiKeyInput" class="field-input" placeholder="AIza... (stored locally on your device only)" />
+        <p class="help-note">
+          Works 100% offline with built-in personality rules &amp; expressions. Add a Gemini API key if you want open-ended AI replies powered by the exact Meera AI system prompt.
+        </p>
+        <div style="margin-top:10px; display:flex; gap:8px; justify-content:flex-end;">
+          <button type="button" class="primary-btn" id="saveSettingsBtn">Save Settings</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h3>Character &amp; Chat Controls</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="icon-btn" id="toggleFaceSettingsBtn">🙈 Toggle Face Visibility</button>
+          <button type="button" class="icon-btn" id="resumeTeasingBtn">💗 Reset Teasing Pause</button>
+          <button type="button" class="danger-btn" id="resetChatBtn">🗑️ Reset Conversation</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
